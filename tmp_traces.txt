@@ -1,0 +1,44 @@
+Number of traces: 4
+
+Trace 0:
+  type: bar
+  xaxis: x5
+  yaxis: y5
+  x: ['Male', 'Female', 'Other']
+  y: [0.49842498155130244, 0.49174690097055423, 0.4997223302671605]
+  name: monthly_income
+
+Trace 1:
+  type: bar
+  xaxis: x5
+  yaxis: y5
+  x: ['Male', 'Female', 'Other']
+  y: [0.5085422453701945, 0.4961861228864036, 0.50334957490743]
+  name: avg_store_spend
+
+Trace 2:
+  type: bar
+  xaxis: x5
+  yaxis: y5
+  x: ['Male', 'Female', 'Other']
+  y: [0.5015531437178148, 0.4898022648938147, 0.49443929518211605]
+  name: avg_online_spend
+
+Trace 3:
+  type: bar
+  xaxis: x5
+  yaxis: y5
+  x: ['Male', 'Female', 'Other']
+  y: [0.4985591816151574, 0.5045712001412114, 0.5078287224447847]
+  name: monthly_online_orders
+
+layout.xaxis: {'anchor': 'y', 'domain': [0.0, 0.44]}
+layout.xaxis2: {'anchor': 'y2', 'domain': [0.56, 1.0]}
+layout.xaxis3: {'anchor': 'y3', 'domain': [0.0, 0.44]}
+layout.xaxis4: {'anchor': 'y4', 'domain': [0.56, 1.0]}
+layout.xaxis5: {'anchor': 'y5', 'domain': [0.0, 1.0]}
+layout.yaxis: {'anchor': 'x', 'domain': [0.7837931034482758, 0.9999999999999999]}
+layout.yaxis2: {'anchor': 'x2', 'domain': [0.7837931034482758, 0.9999999999999999]}
+layout.yaxis3: {'anchor': 'x3', 'domain': [0.4475862068965517, 0.6637931034482758]}
+layout.yaxis4: {'anchor': 'x4', 'domain': [0.4475862068965517, 0.6637931034482758]}
+layout.yaxis5: {'anchor': 'x5', 'domain': [0.0, 0.3275862068965517]}

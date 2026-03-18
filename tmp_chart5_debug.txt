@@ -1,0 +1,27 @@
+best_cat_col: gender
+best_cat_n_unique: 3
+Condition 2 <= 3 <= 10: True
+top_numeric_cols[:4]: ['monthly_income', 'avg_store_spend', 'avg_online_spend', 'monthly_online_orders']
+top_categories: ['Male', 'Female', 'Other']
+
+Metric 0: monthly_income
+  min: 15005.0, max: 249989.0, range: 234984.0
+  x (categories): ['Male', 'Female', 'Other']
+  y (means): [np.float64(0.49842498155130244), np.float64(0.49174690097055423), np.float64(0.4997223302671605)]
+
+Metric 1: avg_store_spend
+  min: 542.0, max: 149972.0, range: 149430.0
+  x (categories): ['Male', 'Female', 'Other']
+  y (means): [np.float64(0.5085422453701945), np.float64(0.4961861228864036), np.float64(0.50334957490743)]
+
+Metric 2: avg_online_spend
+  min: 523.0, max: 149996.0, range: 149473.0
+  x (categories): ['Male', 'Female', 'Other']
+  y (means): [np.float64(0.5015531437178148), np.float64(0.4898022648938147), np.float64(0.49443929518211605)]
+
+Metric 3: monthly_online_orders
+  min: 0.0, max: 49.0, range: 49.0
+  x (categories): ['Male', 'Female', 'Other']
+  y (means): [np.float64(0.4985591816151574), np.float64(0.5045712001412114), np.float64(0.5078287224447847)]
+
+bars_added: 4

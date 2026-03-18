@@ -1,0 +1,89 @@
+Tables: ['user', 'session', 'chat_history', 'user_data_2_333765af', 'user_data_3_d2d51035']
+
+=== Table: user_data_2_333765af ===
+Shape: (11791, 25)
+Columns: ['age', 'monthly_income', 'daily_internet_hours', 'smartphone_usage_years', 'social_media_hours', 'online_payment_trust_score', 'tech_savvy_score', 'monthly_online_orders', 'monthly_store_visits', 'avg_online_spend', 'avg_store_spend', 'discount_sensitivity', 'return_frequency', 'avg_delivery_days', 'delivery_fee_sensitivity', 'free_return_importance', 'product_availability_online', 'impulse_buying_score', 'need_touch_feel_score', 'brand_loyalty_score', 'environmental_awareness', 'time_pressure_level', 'gender', 'city_tier', 'shopping_preference']
+Numeric: ['monthly_income', 'daily_internet_hours', 'smartphone_usage_years', 'social_media_hours', 'online_payment_trust_score', 'tech_savvy_score', 'monthly_online_orders', 'monthly_store_visits', 'avg_online_spend', 'avg_store_spend', 'discount_sensitivity', 'return_frequency', 'avg_delivery_days', 'delivery_fee_sensitivity', 'free_return_importance', 'product_availability_online', 'impulse_buying_score', 'need_touch_feel_score', 'brand_loyalty_score', 'environmental_awareness', 'time_pressure_level']
+Categorical: ['age', 'gender', 'city_tier', 'shopping_preference']
+  'age' has 63 unique values
+  'gender' has 3 unique values
+  'city_tier' has 3 unique values
+  'shopping_preference' has 3 unique values
+Variance:
+  monthly_income: 4640433403.974462
+  daily_internet_hours: 3.9077822264363764
+  smartphone_usage_years: 16.093161647326536
+  social_media_hours: 1.595287684714573
+  online_payment_trust_score: 8.296507648929257
+  tech_savvy_score: 8.336220812606967
+  monthly_online_orders: 208.26174793046255
+  monthly_store_visits: 32.81943428828292
+  avg_online_spend: 1863400818.5098524
+  avg_store_spend: 1884931245.904617
+  discount_sensitivity: 8.267326293226882
+  return_frequency: 8.32582071771368
+  avg_delivery_days: 3.9835424705465403
+  delivery_fee_sensitivity: 8.238021197459009
+  free_return_importance: 8.30694462981788
+  product_availability_online: 8.223203749171432
+  impulse_buying_score: 8.282411341279273
+  need_touch_feel_score: 8.278649977176162
+  brand_loyalty_score: 8.115639797303468
+  environmental_awareness: 8.252633851476746
+  time_pressure_level: 8.274605570985566
+Top numeric by variance: ['monthly_income', 'avg_store_spend', 'avg_online_spend', 'monthly_online_orders', 'monthly_store_visits', 'smartphone_usage_years']
+Correlation shape: (6, 6)
+Correlation:
+                        monthly_income  ...  smartphone_usage_years
+monthly_income                1.000000  ...                0.000523
+avg_store_spend              -0.002053  ...                0.006857
+avg_online_spend              0.013712  ...                0.003039
+monthly_online_orders        -0.005447  ...                0.008210
+monthly_store_visits          0.011353  ...               -0.014922
+smartphone_usage_years        0.000523  ...                1.000000
+
+[6 rows x 6 columns]
+
+=== Table: user_data_3_d2d51035 ===
+Shape: (11791, 25)
+Columns: ['age', 'monthly_income', 'daily_internet_hours', 'smartphone_usage_years', 'social_media_hours', 'online_payment_trust_score', 'tech_savvy_score', 'monthly_online_orders', 'monthly_store_visits', 'avg_online_spend', 'avg_store_spend', 'discount_sensitivity', 'return_frequency', 'avg_delivery_days', 'delivery_fee_sensitivity', 'free_return_importance', 'product_availability_online', 'impulse_buying_score', 'need_touch_feel_score', 'brand_loyalty_score', 'environmental_awareness', 'time_pressure_level', 'gender', 'city_tier', 'shopping_preference']
+Numeric: ['monthly_income', 'daily_internet_hours', 'smartphone_usage_years', 'social_media_hours', 'online_payment_trust_score', 'tech_savvy_score', 'monthly_online_orders', 'monthly_store_visits', 'avg_online_spend', 'avg_store_spend', 'discount_sensitivity', 'return_frequency', 'avg_delivery_days', 'delivery_fee_sensitivity', 'free_return_importance', 'product_availability_online', 'impulse_buying_score', 'need_touch_feel_score', 'brand_loyalty_score', 'environmental_awareness', 'time_pressure_level']
+Categorical: ['age', 'gender', 'city_tier', 'shopping_preference']
+  'age' has 63 unique values
+  'gender' has 3 unique values
+  'city_tier' has 3 unique values
+  'shopping_preference' has 3 unique values
+Variance:
+  monthly_income: 4640433403.974462
+  daily_internet_hours: 3.9077822264363764
+  smartphone_usage_years: 16.093161647326536
+  social_media_hours: 1.595287684714573
+  online_payment_trust_score: 8.296507648929257
+  tech_savvy_score: 8.336220812606967
+  monthly_online_orders: 208.26174793046255
+  monthly_store_visits: 32.81943428828292
+  avg_online_spend: 1863400818.5098524
+  avg_store_spend: 1884931245.904617
+  discount_sensitivity: 8.267326293226882
+  return_frequency: 8.32582071771368
+  avg_delivery_days: 3.9835424705465403
+  delivery_fee_sensitivity: 8.238021197459009
+  free_return_importance: 8.30694462981788
+  product_availability_online: 8.223203749171432
+  impulse_buying_score: 8.282411341279273
+  need_touch_feel_score: 8.278649977176162
+  brand_loyalty_score: 8.115639797303468
+  environmental_awareness: 8.252633851476746
+  time_pressure_level: 8.274605570985566
+Top numeric by variance: ['monthly_income', 'avg_store_spend', 'avg_online_spend', 'monthly_online_orders', 'monthly_store_visits', 'smartphone_usage_years']
+Correlation shape: (6, 6)
+Correlation:
+                        monthly_income  ...  smartphone_usage_years
+monthly_income                1.000000  ...                0.000523
+avg_store_spend              -0.002053  ...                0.006857
+avg_online_spend              0.013712  ...                0.003039
+monthly_online_orders        -0.005447  ...                0.008210
+monthly_store_visits          0.011353  ...               -0.014922
+smartphone_usage_years        0.000523  ...                1.000000
+
+[6 rows x 6 columns]

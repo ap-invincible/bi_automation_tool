@@ -1,0 +1,93 @@
+Trace 0 (type=scatter):
+  x type: dict
+  y type: dict
+  x dict keys: ['dtype', 'bdata']
+  x: {"dtype": "f8", "bdata": "AAAAAKAG4EAAAAAAIEXmQAAAAAC47wFBAAAAAMBS6EAAAAAAWMUFQQAAAADYqAxBAAAAAIAG+0AAAAAAoMfnQAAAAABA9fxAAAAAAJCMDEEAAAAA4LYGQQAAAABQQP9AAAAAAEAe+0AAAAAAoCf7QAAAAABILQNBAAAAADjTCEEAAA
+  y dict keys: ['dtype', 'bdata']
+  y: {"dtype": "f8", "bdata": "AAAAAAAAEEAAAAAAAAAeQDMzMzMzMw9AmpmZmZmZF0DNzMzMzMwUQM3MzMzMzBRAZmZmZmZmHkCamZmZmZkdQAAAAAAAABJAZmZmZmZmIEAAAAAAAAAYQDMzMzMzMyBAMzMzMzMzGUAzMzMzMzMiQDMzMzMzMyFAZmZmZmZmIkAzMz
+
+Trace 1 (type=bar):
+  x type: list
+  y type: dict
+  y dict keys: ['dtype', 'bdata']
+  y: {"dtype": "i2", "bdata": "8gSGBI8EgwSjBMkElQRXBIEEqgQ="}
+
+Trace 2 (type=bar):
+  x type: list
+  y type: dict
+  y dict keys: ['dtype', 'bdata']
+  y: {"dtype": "f8", "bdata": "AAAAEHzFe0EAAACgh0V7QQAAAECZQXtBAAAAgEPpekEAAADgcz16QQAAABCgDHpBAAAA8OoCekEAAAAgUKx5QQAAANA7oXlBAAAAYIWEeUE="}
+
+Trace 3 (type=scatter):
+  x type: dict
+  y type: dict
+  x dict keys: ['dtype', 'bdata']
+  x: {"dtype": "f8", "bdata": "AAAAAAAAEEAAAAAAAAAeQDMzMzMzMw9AmpmZmZmZF0DNzMzMzMwUQM3MzMzMzBRAZmZmZmZmHkCamZmZmZkdQAAAAAAAABJAZmZmZmZmIEAAAAAAAAAYQDMzMzMzMyBAMzMzMzMzGUAzMzMzMzMiQDMzMzMzMyFAZmZmZmZmIkAzMz
+  y dict keys: ['dtype', 'bdata']
+  y: {"dtype": "f8", "bdata": "AAAAAAAALEAAAAAAAAAoQAAAAAAAACRAAAAAAAAAFEAAAAAAAADwPwAAAAAAABRAAAAAAAAAFEAAAAAAAAAkQAAAAAAAACBAAAAAAAAAFEAAAAAAAAAiQAAAAAAAAChAAAAAAAAAHEAAAAAAAAAYQAAAAAAAABhAAAAAAAAAJkAAAA
+
+Trace 4 (type=bar):
+  x type: list
+  y type: list
+
+Trace 5 (type=bar):
+  x type: list
+  y type: list
+
+Trace 6 (type=bar):
+  x type: list
+  y type: list
+
+Trace 7 (type=bar):
+  x type: list
+  y type: list
+
+=== AFTER DECODE + SANITIZE ===
+Trace 0 (type=scatter):
+  x type: list
+  y type: list
+  x len: 500, sample: [32821.0, 45609.0, 146935.0, 49814.0, 178347.0]
+  y len: 500, sample: [4.0, 7.5, 3.9, 5.9, 5.2]
+
+Trace 1 (type=bar):
+  x type: list
+  y type: list
+  x len: 10, sample: ['15005-38503', '38503-62001', '62001-85500', '85500-108998', '108998-132497']
+  y len: 10, sample: [1266, 1158, 1167, 1155, 1187]
+
+Trace 2 (type=bar):
+  x type: list
+  y type: list
+  x len: 10, sample: ['71', '43', '34', '62', '66']
+  y len: 10, sample: [29120449.0, 28596346.0, 28580244.0, 28218424.0, 27514686.0]
+
+Trace 3 (type=scatter):
+  x type: list
+  y type: list
+  x len: 500, sample: [4.0, 7.5, 3.9, 5.9, 5.2]
+  y len: 500, sample: [14.0, 12.0, 10.0, 5.0, 1.0]
+
+Trace 4 (type=bar):
+  x type: list
+  y type: list
+  x len: 3, sample: ['Male', 'Female', 'Other']
+  y len: 3, sample: [0.49842498155130244, 0.49174690097055423, 0.4997223302671605]
+
+Trace 5 (type=bar):
+  x type: list
+  y type: list
+  x len: 3, sample: ['Male', 'Female', 'Other']
+  y len: 3, sample: [0.5085422453701945, 0.4961861228864036, 0.50334957490743]
+
+Trace 6 (type=bar):
+  x type: list
+  y type: list
+  x len: 3, sample: ['Male', 'Female', 'Other']
+  y len: 3, sample: [0.5015531437178148, 0.4898022648938147, 0.49443929518211605]
+
+Trace 7 (type=bar):
+  x type: list
+  y type: list
+  x len: 3, sample: ['Male', 'Female', 'Other']
+  y len: 3, sample: [0.4985591816151574, 0.5045712001412114, 0.5078287224447847]
+
