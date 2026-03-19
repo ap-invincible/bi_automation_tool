@@ -200,33 +200,42 @@ def bin_numeric_column(series, n_bins=10, col_name=""):
     """
     Intelligently bin a numeric column into categories.
     For age/year/age_group columns, creates meaningful labels.
-    Returns a Series with binned categories.
+    Returns a Series with binned categories, or None if unable to bin.
     """
     try:
+        # Skip if not numeric type
+        if not pd.api.types.is_numeric_dtype(series):
+            return None
+        
         # Handle missing values
         series = series.dropna()
         if len(series) == 0:
             return None
         
-        col_lower = col_name.lower()
         min_val = series.min()
         max_val = series.max()
         
+        # Must have reasonable numeric range (not datetime-like timestamps)
+        if min_val > 1e6 or max_val > 1e6:  # Likely timestamp or non-semantic large number
+            return None
+        
+        col_lower = col_name.lower()
+        
         # Special handling for age-like columns
         if any(word in col_lower for word in ['age', 'year', 'yrs', 'years']):
-            # Create age group labels
-            if min_val >= 0 and max_val <= 120:  # Likely age in years
+            # Only bin if values are in reasonable age range
+            if min_val >= 0 and max_val <= 150:  # Likely age in years
                 labels = [f"{int(min_val + (max_val-min_val)*i//n_bins)}-{int(min_val + (max_val-min_val)*(i+1)//n_bins)}" 
                          for i in range(n_bins)]
                 return pd.cut(series, bins=n_bins, labels=labels, include_lowest=True)
         
         # Generic binning for other numeric columns with many unique values
-        if len(series.unique()) > n_bins:
+        if len(series.unique()) > n_bins and min_val >= 0 and max_val <= 1000000:
             labels = [f"{int(min_val + (max_val-min_val)*i//n_bins):.0f}-{int(min_val + (max_val-min_val)*(i+1)//n_bins):.0f}" 
                      for i in range(n_bins)]
             return pd.cut(series, bins=n_bins, labels=labels, include_lowest=True)
         
-        return series
+        return None
     except Exception as e:
         print(f"[BIN] Error binning {col_name}: {e}")
         return series
@@ -401,12 +410,41 @@ def create_smart_fallback_plot(df, user_query):
             fig.update_yaxes(title_text='Frequency', row=1, col=2)
         
         # Chart 3 (bottom-left): Category breakdown
-        if categorical_cols and numeric_cols:
+        breakdown_added = False
+        
+        # Strategy 1: Try to bin legitimate numeric columns (age-like, proper range)
+        if numeric_cols and not breakdown_added:
+            for num_col in numeric_cols:
+                binned = bin_numeric_column(df[num_col], n_bins=8, col_name=num_col)
+                if binned is not None:
+                    # Successfully binned - find best aggregation column
+                    agg_col = None
+                    for other_col in numeric_cols:
+                        if other_col != num_col and pd.api.types.is_numeric_dtype(df[other_col]):
+                            agg_col = other_col
+                            break
+                    
+                    if agg_col:
+                        breakdown = df.assign(binned=binned).groupby('binned', observed=True)[agg_col].mean().sort_index()
+                    else:
+                        breakdown = binned.value_counts().sort_index()
+                    
+                    fig.add_trace(
+                        go.Bar(x=breakdown.index.astype(str), y=breakdown.values, name=f'{num_col} Groups', marker_color='#10b981'),
+                        row=2, col=1
+                    )
+                    fig.update_xaxes(title_text=f'{num_col}', row=2, col=1, tickangle=-45)
+                    fig.update_yaxes(title_text='Average Value', row=2, col=1)
+                    breakdown_added = True
+                    break
+        
+        # Strategy 2: Use categorical breakdown if available
+        if not breakdown_added and categorical_cols and len(numeric_cols) > 0:
             cat_col = categorical_cols[0]
             num_col = numeric_cols[0]
             
-            # Limit categories to top 10 for clarity
-            top_cats = df[cat_col].value_counts().head(10).index
+            # Limit categories to top 8 for clarity
+            top_cats = df[cat_col].value_counts().head(8).index
             df_filtered = df[df[cat_col].isin(top_cats)]
             
             breakdown = df_filtered.groupby(cat_col)[num_col].sum().sort_values(ascending=False)
@@ -414,17 +452,21 @@ def create_smart_fallback_plot(df, user_query):
                 go.Bar(x=breakdown.index.astype(str), y=breakdown.values, name=f'{num_col} by {cat_col}', marker_color='#10b981'),
                 row=2, col=1
             )
-            fig.update_xaxes(title_text=cat_col, row=2, col=1)
+            fig.update_xaxes(title_text=cat_col, row=2, col=1, tickangle=-45)
             fig.update_yaxes(title_text=num_col, row=2, col=1)
-        elif categorical_cols:
+            breakdown_added = True
+        
+        # Strategy 3: Show categorical value counts
+        if not breakdown_added and categorical_cols:
             cat_col = categorical_cols[0]
-            counts = df[cat_col].value_counts().head(10)
+            counts = df[cat_col].value_counts().head(8)
             fig.add_trace(
                 go.Bar(x=counts.index.astype(str), y=counts.values, name=cat_col, marker_color='#10b981'),
                 row=2, col=1
             )
-            fig.update_xaxes(title_text=cat_col, row=2, col=1)
+            fig.update_xaxes(title_text=cat_col, row=2, col=1, tickangle=-45)
             fig.update_yaxes(title_text='Count', row=2, col=1)
+            breakdown_added = True
         
         # Chart 4 (bottom-right): Comparison or secondary metric
         if len(numeric_cols) >= 3:
